@@ -10,843 +10,431 @@
       --blue:   #1A56DB;
       --sky:    #3B82F6;
       --accent: #F97316;
-      --light:  #EFF6FF;
-      --white:  #FFFFFF;
-      --gray:   #6B7280;
-      --border: #E5E7EB;
+      --bg:     #0F172A;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-      background: #0F172A;
+      background: var(--bg);
       color: #F1F5F9;
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
     }
 
     /* ── Header ── */
     header {
       background: var(--navy);
       border-bottom: 3px solid var(--blue);
-      padding: 0 24px;
+      padding: 0 20px;
+      height: 60px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
-      flex-shrink: 0;
-      position: sticky;
-      top: 0;
       z-index: 100;
-      box-shadow: 0 2px 16px rgba(0,0,0,.45);
+      box-shadow: 0 2px 16px rgba(0,0,0,.5);
     }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .logo-mark {
-      width: 42px; height: 42px;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--sky) 100%);
-      border-radius: 8px;
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      border-radius: 7px;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 18px; color: white;
-      letter-spacing: -1px;
+      font-weight: 900; font-size: 16px; color: #fff; letter-spacing: -1px;
     }
-    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .logo-ko { font-size: 18px; font-weight: 700; color: white; }
-    .logo-en { font-size: 11px; color: #93C5FD; letter-spacing: 1px; }
-    .header-right { display: flex; align-items: center; gap: 12px; }
+    .logo-text { line-height: 1.2; }
+    .logo-ko { font-size: 17px; font-weight: 700; color: #fff; }
+    .logo-en { font-size: 10px; color: #93C5FD; letter-spacing: 1px; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
     .slide-counter {
-      font-size: 14px; color: #93C5FD;
+      font-size: 13px; color: #93C5FD;
       background: rgba(255,255,255,.08);
-      padding: 4px 14px; border-radius: 20px;
+      padding: 3px 12px; border-radius: 20px;
     }
     .btn-dl {
-      background: linear-gradient(135deg, var(--blue) 0%, var(--sky) 100%);
-      color: white;
-      border: none; cursor: pointer;
-      padding: 8px 18px; border-radius: 6px;
-      font-size: 14px; font-weight: 600;
-      display: flex; align-items: center; gap: 6px;
-      text-decoration: none;
-      transition: opacity .2s;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      color: #fff; border: none; cursor: pointer;
+      padding: 7px 15px; border-radius: 6px;
+      font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; gap: 5px;
+      text-decoration: none; transition: opacity .2s;
     }
     .btn-dl:hover { opacity: .85; }
 
-    /* ── Main layout ── */
-    .main-wrap {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-      height: calc(100vh - 64px);
-    }
+    /* ── Two-column layout ── */
+    .layout { display: flex; flex: 1; overflow: hidden; }
 
     /* ── Sidebar ── */
     .sidebar {
-      width: 200px;
-      flex-shrink: 0;
-      background: #0B1426;
+      width: 168px; flex-shrink: 0;
+      background: #080F1E;
       border-right: 1px solid #1E3A5F;
       overflow-y: auto;
-      padding: 12px 8px;
+      padding: 10px 6px 16px;
       scrollbar-width: thin;
-      scrollbar-color: #1A56DB #0B1426;
+      scrollbar-color: #1A56DB #080F1E;
     }
-    .sidebar::-webkit-scrollbar { width: 6px; }
-    .sidebar::-webkit-scrollbar-track { background: #0B1426; }
-    .sidebar::-webkit-scrollbar-thumb { background: #1A56DB; border-radius: 3px; }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #1A56DB; border-radius: 2px; }
+    .section-label {
+      font-size: 9px; font-weight: 700; color: #475569;
+      text-transform: uppercase; letter-spacing: 1px;
+      padding: 8px 4px 3px;
+      border-top: 1px solid #1E3A5F;
+      margin-top: 4px;
+    }
+    .section-label:first-child { border-top: none; margin-top: 0; }
     .thumb {
-      margin-bottom: 8px; cursor: pointer;
-      border: 2px solid transparent;
-      border-radius: 6px; overflow: hidden;
-      position: relative; transition: border-color .15s;
+      margin-bottom: 5px; cursor: pointer;
+      border: 2px solid transparent; border-radius: 5px;
+      overflow: hidden; position: relative;
+      transition: border-color .15s;
     }
     .thumb:hover { border-color: var(--sky); }
     .thumb.active { border-color: var(--accent); }
     .thumb img { width: 100%; display: block; }
     .thumb-num {
-      position: absolute; bottom: 4px; right: 6px;
-      font-size: 10px; font-weight: 700;
-      color: white;
-      background: rgba(0,0,0,.55);
-      padding: 2px 5px; border-radius: 3px;
+      position: absolute; bottom: 3px; right: 4px;
+      font-size: 9px; font-weight: 700; color: #fff;
+      background: rgba(0,0,0,.6); padding: 1px 4px; border-radius: 3px;
     }
-    .thumb-video-badge {
-      position: absolute; top: 4px; left: 4px;
-      background: var(--accent); color: white;
-      font-size: 9px; font-weight: 700;
-      padding: 2px 5px; border-radius: 3px;
+    .thumb-vbadge {
+      position: absolute; top: 3px; left: 3px;
+      background: var(--accent); color: #fff;
+      font-size: 8px; font-weight: 700;
+      padding: 1px 4px; border-radius: 3px;
     }
 
-    /* ── Slide viewer ── */
-    .viewer {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      overflow-y: auto;
-      padding: 24px 32px;
+    /* ── Main scroll area ── */
+    .scroll-main {
+      flex: 1; overflow-y: auto;
+      padding: 20px 24px 40px;
       scrollbar-width: thin;
-      scrollbar-color: #1A56DB #0F172A;
+      scrollbar-color: #1A56DB var(--bg);
     }
-    .viewer::-webkit-scrollbar { width: 8px; }
-    .viewer::-webkit-scrollbar-track { background: #0F172A; }
-    .viewer::-webkit-scrollbar-thumb { background: #1A56DB; border-radius: 4px; }
+    .scroll-main::-webkit-scrollbar { width: 7px; }
+    .scroll-main::-webkit-scrollbar-track { background: var(--bg); }
+    .scroll-main::-webkit-scrollbar-thumb { background: #1A56DB; border-radius: 4px; }
 
-    .slide-stage {
-      width: 100%;
-      max-width: 1200px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      animation: fadeIn .25s ease;
-    }
-    .slide-stage.visible { display: flex; }
-    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-
-    .slide-image-wrap {
-      width: 100%;
+    /* ── Slide section card ── */
+    .slide-section {
+      max-width: 1100px;
+      margin: 0 auto 28px;
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 8px 40px rgba(0,0,0,.6);
+      box-shadow: 0 6px 32px rgba(0,0,0,.55);
       background: #000;
-      position: relative;
     }
-    .slide-image-wrap img {
-      width: 100%;
-      display: block;
-    }
+    .slide-section img.slide-img { width: 100%; display: block; }
 
-    /* ── Video slides ── */
-    .video-section {
-      width: 100%;
-      background: #000;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 8px 40px rgba(0,0,0,.6);
+    /* ── Integrated video block ── */
+    .video-block {
+      background: #0A0F1A;
+      border-top: 2px solid #1E3A5F;
     }
-    .video-label {
-      background: linear-gradient(90deg, var(--navy) 0%, #1E3A5F 100%);
-      padding: 10px 18px;
-      font-size: 13px; font-weight: 600;
-      color: #93C5FD;
+    .video-block-title {
+      padding: 10px 16px;
+      font-size: 13px; font-weight: 600; color: #93C5FD;
       display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(90deg, var(--navy), #0A0F1A);
     }
-    .video-label::before {
-      content: '▶';
+    .vplay-icon {
+      width: 22px; height: 22px; border-radius: 50%;
       background: var(--accent);
-      color: white;
-      width: 20px; height: 20px;
-      border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 9px;
-      flex-shrink: 0;
+      font-size: 9px; color: #fff; flex-shrink: 0;
     }
-    .video-section video {
-      width: 100%;
-      display: block;
-      max-height: 600px;
-      background: #000;
+    .video-wrap { position: relative; }
+    .video-wrap video {
+      width: 100%; display: block;
+      max-height: 560px; background: #000; cursor: pointer;
     }
+    /* Unmute hint */
+    .unmute-hint {
+      position: absolute; bottom: 12px; right: 12px;
+      background: rgba(0,0,0,.75); color: #fff; font-size: 12px;
+      padding: 5px 12px; border-radius: 20px; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+      border: 1px solid rgba(255,255,255,.25);
+      transition: opacity .4s; z-index: 10;
+    }
+    .unmute-hint.hidden { opacity: 0; pointer-events: none; }
 
-    /* ── Navigation ── */
-    .nav-bar {
-      display: flex; align-items: center; gap: 12px;
-      margin-top: 8px;
+    @media (max-width: 600px) {
+      .sidebar { width: 110px; }
+      .scroll-main { padding: 10px 8px 30px; }
     }
-    .nav-btn {
-      background: rgba(26,86,219,.25);
-      border: 1px solid rgba(59,130,246,.35);
-      color: #93C5FD;
-      padding: 8px 20px; border-radius: 6px;
-      font-size: 14px; cursor: pointer;
-      transition: background .15s, color .15s;
-    }
-    .nav-btn:hover { background: var(--blue); color: white; }
-    .nav-btn:disabled { opacity: .3; cursor: default; }
-    .nav-info { font-size: 14px; color: #94A3B8; min-width: 80px; text-align: center; }
-
-    /* ── Section dividers in sidebar ── */
-    .sidebar-section {
-      font-size: 10px; font-weight: 700;
-      color: #475569; text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 6px 4px 3px;
-      border-top: 1px solid #1E3A5F;
-      margin-top: 4px;
-    }
-
-    /* Mobile */
-    @media (max-width: 768px) {
-      .sidebar { width: 140px; }
-      .viewer { padding: 16px; }
-    }
-    @media (max-width: 500px) {
-      .sidebar { display: none; }
-      .viewer { padding: 12px 8px; }
-    }
+    @media (max-width: 380px) { .sidebar { display: none; } }
   </style>
 </head>
 <body>
 
-<!-- ═══ HEADER ═══ -->
 <header>
-  <a class="logo" href="#slide-1">
+  <a class="logo" href="#">
     <div class="logo-mark">H+</div>
     <div class="logo-text">
-      <span class="logo-ko">하이테커</span>
-      <span class="logo-en">HIGHTECHER · AX INNOVATION</span>
+      <div class="logo-ko">하이테커</div>
+      <div class="logo-en">HIGHTECHER · AX INNOVATION</div>
     </div>
   </a>
   <div class="header-right">
     <span class="slide-counter" id="counterText">1 / 35</span>
-    <a class="btn-dl" href="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/hitecher_PPTX_download.pptx" download>
-      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 14l-5-5h3V4h4v5h3l-5 5zm-7 4h14v-2H3v2z"/></svg>
+    <a class="btn-dl"
+       href="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/hitecher_PPTX_download.pptx"
+       download>
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M10 14l-5-5h3V4h4v5h3l-5 5zm-7 4h14v-2H3v2z"/>
+      </svg>
       PPT 다운로드
     </a>
   </div>
 </header>
 
-<!-- ═══ BODY ═══ -->
-<div class="main-wrap">
+<div class="layout">
 
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
-    <!-- slides 1–3: intro -->
-    <div class="sidebar-section">회사소개</div>
-    <div class="thumb active" data-slide="1" onclick="goTo(1)">
-      <img src="slides/slide_01.png" alt="Slide 1">
-      <span class="thumb-num">1</span>
-    </div>
-    <div class="thumb" data-slide="2" onclick="goTo(2)">
-      <img src="slides/slide_02.png" alt="Slide 2">
-      <span class="thumb-num">2</span>
-    </div>
-    <div class="thumb" data-slide="3" onclick="goTo(3)">
-      <img src="slides/slide_03.png" alt="Slide 3">
-      <span class="thumb-num">3</span>
-    </div>
+    <div class="section-label">회사소개</div>
+    <div class="thumb active" data-target="slide-1" onclick="goTo('slide-1')"><img src="slides/slide_01.png" loading="lazy"><span class="thumb-num">1</span></div>
+    <div class="thumb" data-target="slide-2" onclick="goTo('slide-2')"><img src="slides/slide_02.png" loading="lazy"><span class="thumb-num">2</span></div>
+    <div class="thumb" data-target="slide-3" onclick="goTo('slide-3')"><img src="slides/slide_03.png" loading="lazy"><span class="thumb-num">3</span></div>
 
-    <!-- slides 4–6: AI Partnership -->
-    <div class="sidebar-section">AI 글로벌 파트너십</div>
-    <div class="thumb" data-slide="4" onclick="goTo(4)">
-      <img src="slides/slide_04.png" alt="Slide 4">
-      <span class="thumb-num">4</span>
-    </div>
-    <div class="thumb" data-slide="5" onclick="goTo(5)">
-      <img src="slides/slide_05.png" alt="Slide 5">
-      <span class="thumb-num">5</span>
-    </div>
-    <div class="thumb" data-slide="6" onclick="goTo(6)">
-      <img src="slides/slide_06.png" alt="Slide 6">
-      <span class="thumb-num">6</span>
-    </div>
+    <div class="section-label">AI 글로벌 파트너십</div>
+    <div class="thumb" data-target="slide-4" onclick="goTo('slide-4')"><img src="slides/slide_04.png" loading="lazy"><span class="thumb-num">4</span></div>
+    <div class="thumb" data-target="slide-5" onclick="goTo('slide-5')"><img src="slides/slide_05.png" loading="lazy"><span class="thumb-num">5</span></div>
+    <div class="thumb" data-target="slide-6" onclick="goTo('slide-6')"><img src="slides/slide_06.png" loading="lazy"><span class="thumb-num">6</span></div>
 
-    <!-- slides 7–13: AI Hidi -->
-    <div class="sidebar-section">AI 하이디</div>
-    <div class="thumb" data-slide="7" onclick="goTo(7)">
-      <img src="slides/slide_07.png" alt="Slide 7">
-      <span class="thumb-num">7</span>
-      <span class="thumb-video-badge">▶ 영상</span>
-    </div>
-    <div class="thumb" data-slide="8" onclick="goTo(8)">
-      <img src="slides/slide_08.png" alt="Slide 8">
-      <span class="thumb-num">8</span>
-    </div>
-    <div class="thumb" data-slide="9" onclick="goTo(9)">
-      <img src="slides/slide_09.png" alt="Slide 9">
-      <span class="thumb-num">9</span>
-    </div>
-    <div class="thumb" data-slide="10" onclick="goTo(10)">
-      <img src="slides/slide_10.png" alt="Slide 10">
-      <span class="thumb-num">10</span>
-    </div>
-    <div class="thumb" data-slide="11" onclick="goTo(11)">
-      <img src="slides/slide_11.png" alt="Slide 11">
-      <span class="thumb-num">11</span>
-      <span class="thumb-video-badge">▶ 영상</span>
-    </div>
-    <div class="thumb" data-slide="12" onclick="goTo(12)">
-      <img src="slides/slide_12.png" alt="Slide 12">
-      <span class="thumb-num">12</span>
-      <span class="thumb-video-badge">▶ 영상</span>
-    </div>
-    <div class="thumb" data-slide="13" onclick="goTo(13)">
-      <img src="slides/slide_13.png" alt="Slide 13">
-      <span class="thumb-num">13</span>
-      <span class="thumb-video-badge">▶ 영상</span>
-    </div>
+    <div class="section-label">AI 하이디</div>
+    <div class="thumb" data-target="slide-7" onclick="goTo('slide-7')"><img src="slides/slide_07.png" loading="lazy"><span class="thumb-num">7</span><span class="thumb-vbadge">▶</span></div>
+    <div class="thumb" data-target="slide-8" onclick="goTo('slide-8')"><img src="slides/slide_08.png" loading="lazy"><span class="thumb-num">8</span></div>
+    <div class="thumb" data-target="slide-9" onclick="goTo('slide-9')"><img src="slides/slide_09.png" loading="lazy"><span class="thumb-num">9</span></div>
+    <div class="thumb" data-target="slide-10" onclick="goTo('slide-10')"><img src="slides/slide_10.png" loading="lazy"><span class="thumb-num">10</span></div>
+    <div class="thumb" data-target="slide-11" onclick="goTo('slide-11')"><img src="slides/slide_11.png" loading="lazy"><span class="thumb-num">11</span><span class="thumb-vbadge">▶</span></div>
+    <div class="thumb" data-target="slide-12" onclick="goTo('slide-12')"><img src="slides/slide_12.png" loading="lazy"><span class="thumb-num">12</span><span class="thumb-vbadge">▶</span></div>
+    <div class="thumb" data-target="slide-13" onclick="goTo('slide-13')"><img src="slides/slide_13.png" loading="lazy"><span class="thumb-num">13</span><span class="thumb-vbadge">▶</span></div>
 
-    <!-- slide 14: Vietnam -->
-    <div class="sidebar-section">글로벌 확장</div>
-    <div class="thumb" data-slide="14" onclick="goTo(14)">
-      <img src="slides/slide_14.png" alt="Slide 14">
-      <span class="thumb-num">14</span>
-    </div>
+    <div class="section-label">글로벌 확장</div>
+    <div class="thumb" data-target="slide-14" onclick="goTo('slide-14')"><img src="slides/slide_14.png" loading="lazy"><span class="thumb-num">14</span></div>
 
-    <!-- slides 15–20: FluidGPT -->
-    <div class="sidebar-section">FluidGPT</div>
-    <div class="thumb" data-slide="15" onclick="goTo(15)">
-      <img src="slides/slide_15.png" alt="Slide 15">
-      <span class="thumb-num">15</span>
-    </div>
-    <div class="thumb" data-slide="16" onclick="goTo(16)">
-      <img src="slides/slide_16.png" alt="Slide 16">
-      <span class="thumb-num">16</span>
-    </div>
-    <div class="thumb" data-slide="17" onclick="goTo(17)">
-      <img src="slides/slide_17.png" alt="Slide 17">
-      <span class="thumb-num">17</span>
-      <span class="thumb-video-badge">▶ 영상</span>
-    </div>
-    <div class="thumb" data-slide="18" onclick="goTo(18)">
-      <img src="slides/slide_18.png" alt="Slide 18">
-      <span class="thumb-num">18</span>
-      <span class="thumb-video-badge">▶ 영상</span>
-    </div>
-    <div class="thumb" data-slide="19" onclick="goTo(19)">
-      <img src="slides/slide_19.png" alt="Slide 19">
-      <span class="thumb-num">19</span>
-    </div>
-    <div class="thumb" data-slide="20" onclick="goTo(20)">
-      <img src="slides/slide_20.png" alt="Slide 20">
-      <span class="thumb-num">20</span>
-    </div>
+    <div class="section-label">FluidGPT</div>
+    <div class="thumb" data-target="slide-15" onclick="goTo('slide-15')"><img src="slides/slide_15.png" loading="lazy"><span class="thumb-num">15</span></div>
+    <div class="thumb" data-target="slide-16" onclick="goTo('slide-16')"><img src="slides/slide_16.png" loading="lazy"><span class="thumb-num">16</span></div>
+    <div class="thumb" data-target="slide-17" onclick="goTo('slide-17')"><img src="slides/slide_17.png" loading="lazy"><span class="thumb-num">17</span><span class="thumb-vbadge">▶</span></div>
+    <div class="thumb" data-target="slide-18" onclick="goTo('slide-18')"><img src="slides/slide_18.png" loading="lazy"><span class="thumb-num">18</span><span class="thumb-vbadge">▶</span></div>
+    <div class="thumb" data-target="slide-19" onclick="goTo('slide-19')"><img src="slides/slide_19.png" loading="lazy"><span class="thumb-num">19</span></div>
+    <div class="thumb" data-target="slide-20" onclick="goTo('slide-20')"><img src="slides/slide_20.png" loading="lazy"><span class="thumb-num">20</span></div>
 
-    <!-- slides 21–27: AI Plant -->
-    <div class="sidebar-section">AI 반려식물</div>
-    <div class="thumb" data-slide="21" onclick="goTo(21)">
-      <img src="slides/slide_21.png" alt="Slide 21">
-      <span class="thumb-num">21</span>
-    </div>
-    <div class="thumb" data-slide="22" onclick="goTo(22)">
-      <img src="slides/slide_22.png" alt="Slide 22">
-      <span class="thumb-num">22</span>
-    </div>
-    <div class="thumb" data-slide="23" onclick="goTo(23)">
-      <img src="slides/slide_23.png" alt="Slide 23">
-      <span class="thumb-num">23</span>
-    </div>
-    <div class="thumb" data-slide="24" onclick="goTo(24)">
-      <img src="slides/slide_24.png" alt="Slide 24">
-      <span class="thumb-num">24</span>
-    </div>
-    <div class="thumb" data-slide="25" onclick="goTo(25)">
-      <img src="slides/slide_25.png" alt="Slide 25">
-      <span class="thumb-num">25</span>
-    </div>
-    <div class="thumb" data-slide="26" onclick="goTo(26)">
-      <img src="slides/slide_26.png" alt="Slide 26">
-      <span class="thumb-num">26</span>
-    </div>
-    <div class="thumb" data-slide="27" onclick="goTo(27)">
-      <img src="slides/slide_27.png" alt="Slide 27">
-      <span class="thumb-num">27</span>
-    </div>
+    <div class="section-label">AI 반려식물</div>
+    <div class="thumb" data-target="slide-21" onclick="goTo('slide-21')"><img src="slides/slide_21.png" loading="lazy"><span class="thumb-num">21</span></div>
+    <div class="thumb" data-target="slide-22" onclick="goTo('slide-22')"><img src="slides/slide_22.png" loading="lazy"><span class="thumb-num">22</span></div>
+    <div class="thumb" data-target="slide-23" onclick="goTo('slide-23')"><img src="slides/slide_23.png" loading="lazy"><span class="thumb-num">23</span></div>
+    <div class="thumb" data-target="slide-24" onclick="goTo('slide-24')"><img src="slides/slide_24.png" loading="lazy"><span class="thumb-num">24</span></div>
+    <div class="thumb" data-target="slide-25" onclick="goTo('slide-25')"><img src="slides/slide_25.png" loading="lazy"><span class="thumb-num">25</span></div>
+    <div class="thumb" data-target="slide-26" onclick="goTo('slide-26')"><img src="slides/slide_26.png" loading="lazy"><span class="thumb-num">26</span></div>
+    <div class="thumb" data-target="slide-27" onclick="goTo('slide-27')"><img src="slides/slide_27.png" loading="lazy"><span class="thumb-num">27</span></div>
 
-    <!-- slides 28–31: AI Training -->
-    <div class="sidebar-section">AI 전환 교육</div>
-    <div class="thumb" data-slide="28" onclick="goTo(28)">
-      <img src="slides/slide_28.png" alt="Slide 28">
-      <span class="thumb-num">28</span>
-    </div>
-    <div class="thumb" data-slide="29" onclick="goTo(29)">
-      <img src="slides/slide_29.png" alt="Slide 29">
-      <span class="thumb-num">29</span>
-    </div>
-    <div class="thumb" data-slide="30" onclick="goTo(30)">
-      <img src="slides/slide_30.png" alt="Slide 30">
-      <span class="thumb-num">30</span>
-    </div>
-    <div class="thumb" data-slide="31" onclick="goTo(31)">
-      <img src="slides/slide_31.png" alt="Slide 31">
-      <span class="thumb-num">31</span>
-    </div>
+    <div class="section-label">AI 전환 교육</div>
+    <div class="thumb" data-target="slide-28" onclick="goTo('slide-28')"><img src="slides/slide_28.png" loading="lazy"><span class="thumb-num">28</span></div>
+    <div class="thumb" data-target="slide-29" onclick="goTo('slide-29')"><img src="slides/slide_29.png" loading="lazy"><span class="thumb-num">29</span></div>
+    <div class="thumb" data-target="slide-30" onclick="goTo('slide-30')"><img src="slides/slide_30.png" loading="lazy"><span class="thumb-num">30</span></div>
+    <div class="thumb" data-target="slide-31" onclick="goTo('slide-31')"><img src="slides/slide_31.png" loading="lazy"><span class="thumb-num">31</span></div>
 
-    <!-- slides 32–35: contact -->
-    <div class="sidebar-section">미디어 / 문의</div>
-    <div class="thumb" data-slide="32" onclick="goTo(32)">
-      <img src="slides/slide_32.png" alt="Slide 32">
-      <span class="thumb-num">32</span>
-    </div>
-    <div class="thumb" data-slide="33" onclick="goTo(33)">
-      <img src="slides/slide_33.png" alt="Slide 33">
-      <span class="thumb-num">33</span>
-    </div>
-    <div class="thumb" data-slide="34" onclick="goTo(34)">
-      <img src="slides/slide_34.png" alt="Slide 34">
-      <span class="thumb-num">34</span>
-    </div>
-    <div class="thumb" data-slide="35" onclick="goTo(35)">
-      <img src="slides/slide_35.png" alt="Slide 35">
-      <span class="thumb-num">35</span>
-    </div>
+    <div class="section-label">미디어 / 문의</div>
+    <div class="thumb" data-target="slide-32" onclick="goTo('slide-32')"><img src="slides/slide_32.png" loading="lazy"><span class="thumb-num">32</span></div>
+    <div class="thumb" data-target="slide-33" onclick="goTo('slide-33')"><img src="slides/slide_33.png" loading="lazy"><span class="thumb-num">33</span></div>
+    <div class="thumb" data-target="slide-34" onclick="goTo('slide-34')"><img src="slides/slide_34.png" loading="lazy"><span class="thumb-num">34</span></div>
+    <div class="thumb" data-target="slide-35" onclick="goTo('slide-35')"><img src="slides/slide_35.png" loading="lazy"><span class="thumb-num">35</span></div>
   </aside>
 
-  <!-- Main Viewer -->
-  <main class="viewer" id="viewer">
+  <!-- Main scroll -->
+  <main class="scroll-main" id="scrollMain">
 
-    <!-- ─── Slides 1–6 (no embedded video) ─── -->
-    <div class="slide-stage visible" id="stage-1">
-      <div class="slide-image-wrap"><img src="slides/slide_01.png" alt="슬라이드 1 - 하이테커 브랜드 소개"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(0)" disabled>◀ 이전</button>
-        <span class="nav-info">1 / 35</span>
-        <button class="nav-btn" onclick="goTo(2)">다음 ▶</button>
-      </div>
-    </div>
+    <section class="slide-section" id="slide-1"  data-slide="1" ><img class="slide-img" src="slides/slide_01.png" alt="1"  loading="eager"></section>
+    <section class="slide-section" id="slide-2"  data-slide="2" ><img class="slide-img" src="slides/slide_02.png" alt="2"  loading="lazy"></section>
+    <section class="slide-section" id="slide-3"  data-slide="3" ><img class="slide-img" src="slides/slide_03.png" alt="3"  loading="lazy"></section>
+    <section class="slide-section" id="slide-4"  data-slide="4" ><img class="slide-img" src="slides/slide_04.png" alt="4"  loading="lazy"></section>
+    <section class="slide-section" id="slide-5"  data-slide="5" ><img class="slide-img" src="slides/slide_05.png" alt="5"  loading="lazy"></section>
+    <section class="slide-section" id="slide-6"  data-slide="6" ><img class="slide-img" src="slides/slide_06.png" alt="6"  loading="lazy"></section>
 
-    <div class="slide-stage" id="stage-2">
-      <div class="slide-image-wrap"><img src="slides/slide_02.png" alt="슬라이드 2 - 목차"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(1)">◀ 이전</button>
-        <span class="nav-info">2 / 35</span>
-        <button class="nav-btn" onclick="goTo(3)">다음 ▶</button>
+    <section class="slide-section" id="slide-7"  data-slide="7">
+      <img class="slide-img" src="slides/slide_07.png" alt="7" loading="lazy">
+      <div class="video-block">
+        <div class="video-block-title"><span class="vplay-icon">▶</span>AI 하이디 최종본 (진지ver / 밝은 ver)</div>
+        <div class="video-wrap">
+          <video class="autoplay-video" controls preload="metadata" playsinline muted>
+            <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media1.mp4" type="video/mp4">
+          </video>
+          <div class="unmute-hint" onclick="unmuteVideo(this)">🔇 클릭하여 소리 켜기</div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="slide-stage" id="stage-3">
-      <div class="slide-image-wrap"><img src="slides/slide_03.png" alt="슬라이드 3"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(2)">◀ 이전</button>
-        <span class="nav-info">3 / 35</span>
-        <button class="nav-btn" onclick="goTo(4)">다음 ▶</button>
-      </div>
-    </div>
+    <section class="slide-section" id="slide-8"  data-slide="8" ><img class="slide-img" src="slides/slide_08.png" alt="8"  loading="lazy"></section>
+    <section class="slide-section" id="slide-9"  data-slide="9" ><img class="slide-img" src="slides/slide_09.png" alt="9"  loading="lazy"></section>
+    <section class="slide-section" id="slide-10" data-slide="10"><img class="slide-img" src="slides/slide_10.png" alt="10" loading="lazy"></section>
 
-    <div class="slide-stage" id="stage-4">
-      <div class="slide-image-wrap"><img src="slides/slide_04.png" alt="슬라이드 4 - AI Global Partnership"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(3)">◀ 이전</button>
-        <span class="nav-info">4 / 35</span>
-        <button class="nav-btn" onclick="goTo(5)">다음 ▶</button>
+    <section class="slide-section" id="slide-11" data-slide="11">
+      <img class="slide-img" src="slides/slide_11.png" alt="11" loading="lazy">
+      <div class="video-block">
+        <div class="video-block-title"><span class="vplay-icon">▶</span>디지털 AI 휴먼 「하이디」 – 한글 버전</div>
+        <div class="video-wrap">
+          <video class="autoplay-video" controls preload="metadata" playsinline muted>
+            <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media2.mp4" type="video/mp4">
+          </video>
+          <div class="unmute-hint" onclick="unmuteVideo(this)">🔇 클릭하여 소리 켜기</div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="slide-stage" id="stage-5">
-      <div class="slide-image-wrap"><img src="slides/slide_05.png" alt="슬라이드 5 - Business Model"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(4)">◀ 이전</button>
-        <span class="nav-info">5 / 35</span>
-        <button class="nav-btn" onclick="goTo(6)">다음 ▶</button>
+    <section class="slide-section" id="slide-12" data-slide="12">
+      <img class="slide-img" src="slides/slide_12.png" alt="12" loading="lazy">
+      <div class="video-block">
+        <div class="video-block-title"><span class="vplay-icon">▶</span>디지털 AI 휴먼 「하이디」 – 영어 버전</div>
+        <div class="video-wrap">
+          <video class="autoplay-video" controls preload="metadata" playsinline muted>
+            <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media3.mp4" type="video/mp4">
+          </video>
+          <div class="unmute-hint" onclick="unmuteVideo(this)">🔇 클릭하여 소리 켜기</div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="slide-stage" id="stage-6">
-      <div class="slide-image-wrap"><img src="slides/slide_06.png" alt="슬라이드 6 - MS 부사장 방문"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(5)">◀ 이전</button>
-        <span class="nav-info">6 / 35</span>
-        <button class="nav-btn" onclick="goTo(7)">다음 ▶</button>
+    <section class="slide-section" id="slide-13" data-slide="13">
+      <img class="slide-img" src="slides/slide_13.png" alt="13" loading="lazy">
+      <div class="video-block">
+        <div class="video-block-title"><span class="vplay-icon">▶</span>디지털 AI 휴먼 「하이디」 – 인도네시아 버전</div>
+        <div class="video-wrap">
+          <video class="autoplay-video" controls preload="metadata" playsinline muted>
+            <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media4.mp4" type="video/mp4">
+          </video>
+          <div class="unmute-hint" onclick="unmuteVideo(this)">🔇 클릭하여 소리 켜기</div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ─── Slide 7 (AI Hidi intro + video) ─── -->
-    <div class="slide-stage" id="stage-7">
-      <div class="slide-image-wrap"><img src="slides/slide_07.png" alt="슬라이드 7 - AI 하이디"></div>
-      <div class="video-section">
-        <div class="video-label">AI 하이디 최종본 (진지ver / 밝은 ver)</div>
-        <video controls preload="metadata">
-          <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media1.mp4" type="video/mp4">
-          이 브라우저는 비디오를 지원하지 않습니다.
-        </video>
-      </div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(6)">◀ 이전</button>
-        <span class="nav-info">7 / 35</span>
-        <button class="nav-btn" onclick="goTo(8)">다음 ▶</button>
-      </div>
-    </div>
+    <section class="slide-section" id="slide-14" data-slide="14"><img class="slide-img" src="slides/slide_14.png" alt="14" loading="lazy"></section>
+    <section class="slide-section" id="slide-15" data-slide="15"><img class="slide-img" src="slides/slide_15.png" alt="15" loading="lazy"></section>
+    <section class="slide-section" id="slide-16" data-slide="16"><img class="slide-img" src="slides/slide_16.png" alt="16" loading="lazy"></section>
 
-    <!-- ─── Slides 8–10 ─── -->
-    <div class="slide-stage" id="stage-8">
-      <div class="slide-image-wrap"><img src="slides/slide_08.png" alt="슬라이드 8 - AI 휴먼 하이디"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(7)">◀ 이전</button>
-        <span class="nav-info">8 / 35</span>
-        <button class="nav-btn" onclick="goTo(9)">다음 ▶</button>
+    <section class="slide-section" id="slide-17" data-slide="17">
+      <img class="slide-img" src="slides/slide_17.png" alt="17" loading="lazy">
+      <div class="video-block">
+        <div class="video-block-title"><span class="vplay-icon">▶</span>음성인식 AI 에이전트 기술 예시 (국내)</div>
+        <div class="video-wrap">
+          <video class="autoplay-video" controls preload="metadata" playsinline muted>
+            <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media5.mp4" type="video/mp4">
+          </video>
+          <div class="unmute-hint" onclick="unmuteVideo(this)">🔇 클릭하여 소리 켜기</div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="slide-stage" id="stage-9">
-      <div class="slide-image-wrap"><img src="slides/slide_09.png" alt="슬라이드 9 - 하이디 제작방식"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(8)">◀ 이전</button>
-        <span class="nav-info">9 / 35</span>
-        <button class="nav-btn" onclick="goTo(10)">다음 ▶</button>
+    <section class="slide-section" id="slide-18" data-slide="18">
+      <img class="slide-img" src="slides/slide_18.png" alt="18" loading="lazy">
+      <div class="video-block">
+        <div class="video-block-title"><span class="vplay-icon">▶</span>음성인식 AI 에이전트 기술 예시 (해외)</div>
+        <div class="video-wrap">
+          <video class="autoplay-video" controls preload="metadata" playsinline muted>
+            <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media6.mp4" type="video/mp4">
+          </video>
+          <div class="unmute-hint" onclick="unmuteVideo(this)">🔇 클릭하여 소리 켜기</div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="slide-stage" id="stage-10">
-      <div class="slide-image-wrap"><img src="slides/slide_10.png" alt="슬라이드 10 - 하이디 합성 과정"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(9)">◀ 이전</button>
-        <span class="nav-info">10 / 35</span>
-        <button class="nav-btn" onclick="goTo(11)">다음 ▶</button>
-      </div>
-    </div>
-
-    <!-- ─── Slide 11 (Hidi Korean ver video) ─── -->
-    <div class="slide-stage" id="stage-11">
-      <div class="slide-image-wrap"><img src="slides/slide_11.png" alt="슬라이드 11 - 하이디 한글 버전"></div>
-      <div class="video-section">
-        <div class="video-label">디지털 AI 휴먼 「하이디」 – 한글 버전</div>
-        <video controls preload="metadata">
-          <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media2.mp4" type="video/mp4">
-          이 브라우저는 비디오를 지원하지 않습니다.
-        </video>
-      </div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(10)">◀ 이전</button>
-        <span class="nav-info">11 / 35</span>
-        <button class="nav-btn" onclick="goTo(12)">다음 ▶</button>
-      </div>
-    </div>
-
-    <!-- ─── Slide 12 (Hidi English ver video) ─── -->
-    <div class="slide-stage" id="stage-12">
-      <div class="slide-image-wrap"><img src="slides/slide_12.png" alt="슬라이드 12 - 하이디 영어 버전"></div>
-      <div class="video-section">
-        <div class="video-label">디지털 AI 휴먼 「하이디」 – 영어 버전</div>
-        <video controls preload="metadata">
-          <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media3.mp4" type="video/mp4">
-          이 브라우저는 비디오를 지원하지 않습니다.
-        </video>
-      </div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(11)">◀ 이전</button>
-        <span class="nav-info">12 / 35</span>
-        <button class="nav-btn" onclick="goTo(13)">다음 ▶</button>
-      </div>
-    </div>
-
-    <!-- ─── Slide 13 (Hidi Indonesian ver video) ─── -->
-    <div class="slide-stage" id="stage-13">
-      <div class="slide-image-wrap"><img src="slides/slide_13.png" alt="슬라이드 13 - 하이디 인도네시아 버전"></div>
-      <div class="video-section">
-        <div class="video-label">디지털 AI 휴먼 「하이디」 – 인도네시아 버전</div>
-        <video controls preload="metadata">
-          <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media4.mp4" type="video/mp4">
-          이 브라우저는 비디오를 지원하지 않습니다.
-        </video>
-      </div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(12)">◀ 이전</button>
-        <span class="nav-info">13 / 35</span>
-        <button class="nav-btn" onclick="goTo(14)">다음 ▶</button>
-      </div>
-    </div>
-
-    <!-- ─── Slides 14–16 ─── -->
-    <div class="slide-stage" id="stage-14">
-      <div class="slide-image-wrap"><img src="slides/slide_14.png" alt="슬라이드 14 - 베트남 AI확산센터"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(13)">◀ 이전</button>
-        <span class="nav-info">14 / 35</span>
-        <button class="nav-btn" onclick="goTo(15)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-15">
-      <div class="slide-image-wrap"><img src="slides/slide_15.png" alt="슬라이드 15 - FluidGPT Pain Point"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(14)">◀ 이전</button>
-        <span class="nav-info">15 / 35</span>
-        <button class="nav-btn" onclick="goTo(16)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-16">
-      <div class="slide-image-wrap"><img src="slides/slide_16.png" alt="슬라이드 16 - FluidGPT 소개"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(15)">◀ 이전</button>
-        <span class="nav-info">16 / 35</span>
-        <button class="nav-btn" onclick="goTo(17)">다음 ▶</button>
-      </div>
-    </div>
-
-    <!-- ─── Slide 17 (FluidGPT 국내 영상) ─── -->
-    <div class="slide-stage" id="stage-17">
-      <div class="slide-image-wrap"><img src="slides/slide_17.png" alt="슬라이드 17 - 음성인식 AI 에이전트(국내)"></div>
-      <div class="video-section">
-        <div class="video-label">음성인식 AI 에이전트 기술 예시 (국내)</div>
-        <video controls preload="metadata">
-          <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media5.mp4" type="video/mp4">
-          이 브라우저는 비디오를 지원하지 않습니다.
-        </video>
-      </div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(16)">◀ 이전</button>
-        <span class="nav-info">17 / 35</span>
-        <button class="nav-btn" onclick="goTo(18)">다음 ▶</button>
-      </div>
-    </div>
-
-    <!-- ─── Slide 18 (FluidGPT 해외 영상) ─── -->
-    <div class="slide-stage" id="stage-18">
-      <div class="slide-image-wrap"><img src="slides/slide_18.png" alt="슬라이드 18 - 음성인식 AI 에이전트(해외)"></div>
-      <div class="video-section">
-        <div class="video-label">음성인식 AI 에이전트 기술 예시 (해외)</div>
-        <video controls preload="metadata">
-          <source src="https://github.com/lahinlihi/hitecher-showcase/releases/download/v1.0/media6.mp4" type="video/mp4">
-          이 브라우저는 비디오를 지원하지 않습니다.
-        </video>
-      </div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(17)">◀ 이전</button>
-        <span class="nav-info">18 / 35</span>
-        <button class="nav-btn" onclick="goTo(19)">다음 ▶</button>
-      </div>
-    </div>
-
-    <!-- ─── Slides 19–35 ─── -->
-    <div class="slide-stage" id="stage-19">
-      <div class="slide-image-wrap"><img src="slides/slide_19.png" alt="슬라이드 19 - FluidGPT 확장성"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(18)">◀ 이전</button>
-        <span class="nav-info">19 / 35</span>
-        <button class="nav-btn" onclick="goTo(20)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-20">
-      <div class="slide-image-wrap"><img src="slides/slide_20.png" alt="슬라이드 20"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(19)">◀ 이전</button>
-        <span class="nav-info">20 / 35</span>
-        <button class="nav-btn" onclick="goTo(21)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-21">
-      <div class="slide-image-wrap"><img src="slides/slide_21.png" alt="슬라이드 21 - AI 반려식물 개발"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(20)">◀ 이전</button>
-        <span class="nav-info">21 / 35</span>
-        <button class="nav-btn" onclick="goTo(22)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-22">
-      <div class="slide-image-wrap"><img src="slides/slide_22.png" alt="슬라이드 22 - 위험 키워드 감지"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(21)">◀ 이전</button>
-        <span class="nav-info">22 / 35</span>
-        <button class="nav-btn" onclick="goTo(23)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-23">
-      <div class="slide-image-wrap"><img src="slides/slide_23.png" alt="슬라이드 23 - 방 안의 라이프가드"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(22)">◀ 이전</button>
-        <span class="nav-info">23 / 35</span>
-        <button class="nav-btn" onclick="goTo(24)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-24">
-      <div class="slide-image-wrap"><img src="slides/slide_24.png" alt="슬라이드 24 - 서비스 구조"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(23)">◀ 이전</button>
-        <span class="nav-info">24 / 35</span>
-        <button class="nav-btn" onclick="goTo(25)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-25">
-      <div class="slide-image-wrap"><img src="slides/slide_25.png" alt="슬라이드 25 - 서비스 역할"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(24)">◀ 이전</button>
-        <span class="nav-info">25 / 35</span>
-        <button class="nav-btn" onclick="goTo(26)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-26">
-      <div class="slide-image-wrap"><img src="slides/slide_26.png" alt="슬라이드 26 - 사용 플로우"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(25)">◀ 이전</button>
-        <span class="nav-info">26 / 35</span>
-        <button class="nav-btn" onclick="goTo(27)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-27">
-      <div class="slide-image-wrap"><img src="slides/slide_27.png" alt="슬라이드 27 - 인증 및 검증"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(26)">◀ 이전</button>
-        <span class="nav-info">27 / 35</span>
-        <button class="nav-btn" onclick="goTo(28)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-28">
-      <div class="slide-image-wrap"><img src="slides/slide_28.png" alt="슬라이드 28 - AI 전환 비전"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(27)">◀ 이전</button>
-        <span class="nav-info">28 / 35</span>
-        <button class="nav-btn" onclick="goTo(29)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-29">
-      <div class="slide-image-wrap"><img src="slides/slide_29.png" alt="슬라이드 29 - AI 전환 기초 과정"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(28)">◀ 이전</button>
-        <span class="nav-info">29 / 35</span>
-        <button class="nav-btn" onclick="goTo(30)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-30">
-      <div class="slide-image-wrap"><img src="slides/slide_30.png" alt="슬라이드 30 - AI 전환 실무 모듈"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(29)">◀ 이전</button>
-        <span class="nav-info">30 / 35</span>
-        <button class="nav-btn" onclick="goTo(31)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-31">
-      <div class="slide-image-wrap"><img src="slides/slide_31.png" alt="슬라이드 31 - AI 전환 심화 과정"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(30)">◀ 이전</button>
-        <span class="nav-info">31 / 35</span>
-        <button class="nav-btn" onclick="goTo(32)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-32">
-      <div class="slide-image-wrap"><img src="slides/slide_32.png" alt="슬라이드 32 - 미디어 기사"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(31)">◀ 이전</button>
-        <span class="nav-info">32 / 35</span>
-        <button class="nav-btn" onclick="goTo(33)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-33">
-      <div class="slide-image-wrap"><img src="slides/slide_33.png" alt="슬라이드 33 - 이노비즈협회 문의"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(32)">◀ 이전</button>
-        <span class="nav-info">33 / 35</span>
-        <button class="nav-btn" onclick="goTo(34)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-34">
-      <div class="slide-image-wrap"><img src="slides/slide_34.png" alt="슬라이드 34 - 수상 / 성과"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(33)">◀ 이전</button>
-        <span class="nav-info">34 / 35</span>
-        <button class="nav-btn" onclick="goTo(35)">다음 ▶</button>
-      </div>
-    </div>
-
-    <div class="slide-stage" id="stage-35">
-      <div class="slide-image-wrap"><img src="slides/slide_35.png" alt="슬라이드 35 - 협업 문의"></div>
-      <div class="nav-bar">
-        <button class="nav-btn" onclick="goTo(34)">◀ 이전</button>
-        <span class="nav-info">35 / 35</span>
-        <button class="nav-btn" onclick="goTo(36)" disabled>다음 ▶</button>
-      </div>
-    </div>
+    <section class="slide-section" id="slide-19" data-slide="19"><img class="slide-img" src="slides/slide_19.png" alt="19" loading="lazy"></section>
+    <section class="slide-section" id="slide-20" data-slide="20"><img class="slide-img" src="slides/slide_20.png" alt="20" loading="lazy"></section>
+    <section class="slide-section" id="slide-21" data-slide="21"><img class="slide-img" src="slides/slide_21.png" alt="21" loading="lazy"></section>
+    <section class="slide-section" id="slide-22" data-slide="22"><img class="slide-img" src="slides/slide_22.png" alt="22" loading="lazy"></section>
+    <section class="slide-section" id="slide-23" data-slide="23"><img class="slide-img" src="slides/slide_23.png" alt="23" loading="lazy"></section>
+    <section class="slide-section" id="slide-24" data-slide="24"><img class="slide-img" src="slides/slide_24.png" alt="24" loading="lazy"></section>
+    <section class="slide-section" id="slide-25" data-slide="25"><img class="slide-img" src="slides/slide_25.png" alt="25" loading="lazy"></section>
+    <section class="slide-section" id="slide-26" data-slide="26"><img class="slide-img" src="slides/slide_26.png" alt="26" loading="lazy"></section>
+    <section class="slide-section" id="slide-27" data-slide="27"><img class="slide-img" src="slides/slide_27.png" alt="27" loading="lazy"></section>
+    <section class="slide-section" id="slide-28" data-slide="28"><img class="slide-img" src="slides/slide_28.png" alt="28" loading="lazy"></section>
+    <section class="slide-section" id="slide-29" data-slide="29"><img class="slide-img" src="slides/slide_29.png" alt="29" loading="lazy"></section>
+    <section class="slide-section" id="slide-30" data-slide="30"><img class="slide-img" src="slides/slide_30.png" alt="30" loading="lazy"></section>
+    <section class="slide-section" id="slide-31" data-slide="31"><img class="slide-img" src="slides/slide_31.png" alt="31" loading="lazy"></section>
+    <section class="slide-section" id="slide-32" data-slide="32"><img class="slide-img" src="slides/slide_32.png" alt="32" loading="lazy"></section>
+    <section class="slide-section" id="slide-33" data-slide="33"><img class="slide-img" src="slides/slide_33.png" alt="33" loading="lazy"></section>
+    <section class="slide-section" id="slide-34" data-slide="34"><img class="slide-img" src="slides/slide_34.png" alt="34" loading="lazy"></section>
+    <section class="slide-section" id="slide-35" data-slide="35"><img class="slide-img" src="slides/slide_35.png" alt="35" loading="lazy"></section>
 
   </main>
 </div>
 
 <script>
+  const scrollMain = document.getElementById('scrollMain');
+  const counter    = document.getElementById('counterText');
   const TOTAL = 35;
-  let current = 1;
+  let currentSlide = 1;
 
-  function goTo(n) {
-    if (n < 1 || n > TOTAL) return;
+  // Thumbnail click → smooth scroll
+  function goTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
-    // Pause all videos in current slide before leaving
-    const prev = document.getElementById('stage-' + current);
-    if (prev) prev.querySelectorAll('video').forEach(v => v.pause());
-
-    // Hide current, show next
-    document.getElementById('stage-' + current)?.classList.remove('visible');
-    document.getElementById('stage-' + n)?.classList.add('visible');
-
-    // Update thumbnails
-    document.querySelectorAll('.thumb').forEach(t => {
-      t.classList.toggle('active', parseInt(t.dataset.slide) === n);
+  // Track which slide is in view → update counter + active thumbnail
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const n = parseInt(entry.target.dataset.slide);
+      if (n === currentSlide) return;
+      currentSlide = n;
+      counter.textContent = n + ' / ' + TOTAL;
+      document.querySelectorAll('.thumb').forEach(t => {
+        t.classList.toggle('active', t.dataset.target === 'slide-' + n);
+      });
+      const thumb = document.querySelector('[data-target="slide-' + n + '"]');
+      if (thumb) thumb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
+  }, { root: scrollMain, threshold: 0.3 });
 
-    // Scroll thumbnail into view
-    const thumb = document.querySelector('[data-slide="' + n + '"]');
-    if (thumb) thumb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  document.querySelectorAll('.slide-section').forEach(s => sectionObserver.observe(s));
 
-    // Scroll viewer to top
-    document.getElementById('viewer').scrollTo({ top: 0, behavior: 'smooth' });
+  // Auto-play video when ≥50% visible; pause when leaving
+  const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+        video.play().catch(() => {});
+        const hint = video.closest('.video-wrap')?.querySelector('.unmute-hint');
+        if (hint && video.muted) {
+          hint.classList.remove('hidden');
+          setTimeout(() => hint.classList.add('hidden'), 4500);
+        }
+      } else {
+        video.pause();
+      }
+    });
+  }, { root: scrollMain, threshold: 0.5 });
 
-    // Update counter
-    document.getElementById('counterText').textContent = n + ' / ' + TOTAL;
+  document.querySelectorAll('.autoplay-video').forEach(v => videoObserver.observe(v));
 
-    current = n;
-    location.hash = 'slide-' + n;
+  // Unmute button
+  function unmuteVideo(hint) {
+    const video = hint.closest('.video-wrap').querySelector('video');
+    if (video) { video.muted = false; video.play().catch(() => {}); }
+    hint.classList.add('hidden');
   }
 
   // Keyboard navigation
   document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
-    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+    const n = (e.key==='ArrowDown'||e.key==='ArrowRight') ? Math.min(currentSlide+1,TOTAL)
+            : (e.key==='ArrowUp'  ||e.key==='ArrowLeft')  ? Math.max(currentSlide-1,1)
+            : null;
+    if (n) goTo('slide-' + n);
   });
 
-  // Hash navigation on load
+  // Hash on load
   window.addEventListener('DOMContentLoaded', () => {
-    const hash = location.hash.replace('#slide-', '');
-    const n = parseInt(hash);
-    if (n >= 1 && n <= TOTAL) goTo(n);
+    const n = parseInt(location.hash.replace('#slide-', ''));
+    if (n >= 1 && n <= TOTAL) setTimeout(() => goTo('slide-' + n), 100);
   });
 </script>
 </body>
 </html>
-
